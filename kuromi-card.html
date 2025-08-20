@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kuromi Surprise Card</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(to right, #fce7f3, #e0e7ff);
+      overflow: hidden;
+    }
+
+    /* Envelope */
+    .envelope {
+      width: 260px;
+      height: 180px;
+      position: relative;
+      background: #f9a8d4;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      transition: transform 0.6s ease-in-out;
+    }
+    .envelope:before, .envelope:after {
+      content: "";
+      position: absolute;
+      width: 0; height: 0;
+      border-style: solid;
+    }
+    .envelope:before {
+      top: 0; left: 0;
+      border-width: 90px 130px 0 130px;
+      border-color: #f472b6 transparent transparent transparent;
+    }
+    .envelope:after {
+      bottom: 0; left: 0;
+      border-width: 0 130px 90px 130px;
+      border-color: transparent transparent #ec4899 transparent;
+    }
+
+    /* Hidden card inside */
+    .card {
+      width: 300px;
+      height: 400px;
+      background: white;
+      border: 4px solid #a78bfa;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+      text-align: center;
+      padding: 20px;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      transition: transform 0.8s ease;
+      z-index: 10;
+    }
+    .showCard {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .hideEnvelope {
+      transform: scale(0);
+    }
+
+    /* Floating Kuromis */
+    .floating {
+      position: absolute;
+      width: 80px;
+      animation: float 6s ease-in-out infinite;
+      opacity: 0.85;
+      z-index: 1;
+    }
+    .float1 { top: 5%; left: 5%; animation-delay: 0s; }
+    .float2 { top: 15%; right: 5%; animation-delay: 2s; }
+    .float3 { bottom: 10%; left: 10%; animation-delay: 4s; }
+    .float4 { bottom: 15%; right: 15%; animation-delay: 1s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center h-screen">
+
+  <!-- Floating Kuromi images -->
+  <img src="https://i.pinimg.com/originals/7c/2c/ab/7c2cab5a83db18aa7e5844fbf13f3f2b.png" class="floating float1">
+  <img src="https://i.pinimg.com/originals/88/6a/92/886a92b4f4d306e2435f7bc0c66ccdd1.png" class="floating float2">
+  <img src="https://i.pinimg.com/originals/f7/63/f9/f763f94d1d0d5d6df1ecae0b67c43f3b.png" class="floating float3">
+  <img src="https://i.pinimg.com/originals/0c/11/7f/0c117f0627a9307ac9bb6f943c9f377c.png" class="floating float4">
+
+  <!-- Envelope -->
+  <div class="envelope" id="envelope"></div>
+
+  <!-- Card -->
+  <div class="card" id="card">
+    <img src="https://i.pinimg.com/736x/26/9d/72/269d72cd117fcbfd23e5e47f6e9b56aa.jpg" alt="Kuromi" class="mx-auto w-32 rounded-full shadow mb-4">
+    <h2 class="text-2xl font-bold text-pink-500 mb-2">You did well in exam, Mica! 🎉</h2>
+    <p class="text-gray-700 text-lg mb-4">gwen is so cool</p>
+   </div>
+
+  <script>
+    const envelope = document.getElementById("envelope");
+    const card = document.getElementById("card");
+
+    envelope.addEventListener("click", () => {
+      envelope.classList.add("hideEnvelope");
+      setTimeout(() => {
+        card.classList.add("showCard");
+      }, 600); // delay so envelope hides first
+    });
+  </script>
+
+</body>
+</html>
